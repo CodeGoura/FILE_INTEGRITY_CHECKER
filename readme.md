@@ -22,13 +22,13 @@ The File Integrity Checker is a cybersecurity project developed to monitor file 
 
 This application calculates SHA-256 hash values for files and stores them as baseline references. During integrity verification, the program recalculates current hash values and compares them with the stored hashes. If any file is modified, removed, or tampered with, the system identifies the change immediately.
 
-The project includes a graphical user interface (GUI) built using Python Tkinter, making the application simple and easy to use. Users can browse folders, create baseline hashes, and verify file integrity through interactive buttons and a live output panel.
+The project  uses a command-line interface (CLI) in Python, making it suitable for automation and terminal-based use. Users can create baseline hashes for a folder and verify file integrity with simple commands.
 
 ---
 
 ## Demo
 
-![Demo Screenshot](demo.png)
+![Demo Screenshot](demo2.png)
 
 ---
 
@@ -38,11 +38,10 @@ The project includes a graphical user interface (GUI) built using Python Tkinter
 - File Integrity Monitoring
 - Modified File Detection
 - Deleted File Detection
-- GUI-Based Application
-- Folder Selection Support
-- Real-Time Integrity Checking
+- Command-Line Interface
+- Folder Hash Baseline Creation
 - JSON-Based Hash Storage
-- User-Friendly Interface
+- Easy Terminal Usage
 
 ---
 
@@ -58,12 +57,11 @@ The project includes a graphical user interface (GUI) built using Python Tkinter
 
 # Project Workflow
 
-1. Select a folder using the GUI.
-2. Generate SHA-256 hashes for all files.
-3. Save hashes as a baseline reference.
-4. Recalculate hashes during verification.
-5. Compare current hashes with stored hashes.
-6. Display file status results.
+1. Create a baseline hash file for a specified folder.
+2. Save hashes to `file_hashes.json`.
+3. Recalculate hashes during verification.
+4. Compare current hashes with stored hashes.
+5. Display file status results.
 
 ---
 
@@ -89,33 +87,33 @@ Save the project file as:
 file_integrity_checker.py
 ```
 
-## Step 3: Run the Program
+## Step 3: Create a Baseline
 
 ```bash
-python file_integrity_checker.py
+python file_integrity_checker.py create "C:\path\to\folder"
 ```
 
-## Step 4: Use the GUI
+## Step 4: Check Integrity
 
-- Browse and select a folder
-- Click **Create Baseline**
-- Click **Check Integrity**
-- View results in the output panel
+```bash
+python file_integrity_checker.py check
+```
 
 ---
 
 # Libraries Used
 
 ```python
+import argparse
 import hashlib
 import json
 import os
-import tkinter as tk
+import sys
 ```
 
 ---
 
 # Conclusion
 
-The File Integrity Checker is a practical cybersecurity project that demonstrates how cryptographic hashing can be used to monitor and verify file integrity. This project improves understanding of cybersecurity concepts, hashing algorithms, and secure application development using Python.
+The File Integrity Checker is a practical cybersecurity project that demonstrates how cryptographic hashing can be used to monitor and verify file integrity.
 
